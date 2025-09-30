@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/night.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Pratiques d'évaluation des apprentissages et incidences sur les systèmes éducatifs
+
+Nathanaël Friant
+
+Université libre de Bruxelles
+
+2025-2026
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Où ce cours veut aller
+
+<img src="EDUCE404/schema_general_cours.png" alt="" style="width: 600px; object-fit: fill">
+
+
+<aside class="notes"><blockquote>
+<p>L’évaluation sert à piloter l’activité en train de se réaliser. De façon consciente ou non, la personne – qu’il s’agisse de l’enseignant ou de l’élève – prend des repères sur ce qu’elle est en train de faire et sur les contraintes situationnelles pour adapter son activité par rapport aux buts visés. Elle peut aussi décider de renoncer à son activité après avoir jugé que les obstacles étaient trop importants. Les personnes ont besoin de se transmettre des rétroactions quand elles doivent se coordonner sur un projet commun. Dans un contexte formel de formation, l’enseignant évalue constamment le niveau sonore de sa classe, la qualité d’attention des élèves quand il donne une explication, le niveau de compréhension manifestée par une réponse d’un élève pour poursuivre son enseignement, etc. Il a besoin d’établir des bilans réguliers pour vérifier l’acquisition des notions enseignées. L’élève, de son côté, évalue également son enseignant et se positionne vis-à-vis des attentes qu’il perçoit. Il formule des jugements évaluatifs sur son propre travail, négatifs ou positifs, l’amenant à s’engager plus ou moins dans la tâche</p>
+</blockquote>
+<p>Selon Allal (1991), </p>
+<blockquote>
+<p>les modalités d’évaluation adoptées par un système de formation ont toujours une fonction de régulation, c’est-à-dire qu’elles ont pour but d’assurer l’articulation entre les caractéristiques des personnes en formation, d’une part, et les caractéristiques du système de formation, d’autre part (p. 48).</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Cours théorique (12h)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Contenu
+- L'évaluation comme régulation
+- Les fonction de l'évaluation et les confusions entre fonctions
+- L'impact des pratiques d'évaluation sur les systèmes éducatifs
+- Les évaluations au service des systèmes éducatifs
+- Les modèles mentaux des acteurs du système éducatif au sujet des évaluations
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Acquis d'apprentissage
+
+- Conceptualiser l'évaluation comme régulation
+- Connaître les fonctions de l'évaluation et les problèmes qu'impliquent les confusions entre celles-ci
+- Développer une réflexion fondée sur la recherche scientifique quant à l'impact des pratiques d'évaluation sur les systèmes éducatifs
+- Connaître les différentes évaluations au service des systèmes éducatifs et leurs interactions avec d'autres paramètres des systèmes
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Lectures conseillées
+
+<small>
+
+- **Odry, D. (2020). _L’évaluation dans le système éducatif. Ce que vaut notre enseignement_. Mardaga. [https://doi.org/10.3917/mard.odry.2020.01](https://doi.org/10.3917/mard.odry.2020.01)**
+
+- Crahay, M., Lopez, L. M., & Marcoux, G. (2019). Chapitre 6. L’évaluation des élèves : Docteur Jekyll and Mister Hyde de l’enseignement. In Crahay, M., _Peut-on lutter contre l’échec scolaire ?_ (pp. 357‑425). De Boeck Supérieur. https://doi.org/10.3917/dbu.craha.2019.01.0357  
+  
+- Felouzis, G., & Charmillot, S. (2012). _Les enquêtes PISA._ https://doi.org/10.3917/puf.felou.2012.01  
+  
+- Le « choc » PISA ? (2015). Administration & Éducation, (145), https://shs.cairn.info/revue-administration-et-education-2015-1?lang=fr.
+
+</small>
+
+<aside class="notes"><p>Le livre d&#39;Odry est accessible en ligne à l&#39;ULB (ou via EZProxy hors ULB). C&#39;est une référence particulièrement complète sur les liens entre évaluation et systèmes éducatifs. J&#39;en conseille fortement la lecture.</p>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Evaluation
+
+- Examen écrit en session
+- Questions ouvertes à réponses courtes
+- 50% de la note finale
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Mise à disposition des supports
+
+- Tous les documents sont mis à disposition sur l'UV.
+- Pas d'enregistrement, pas de diffusion en direct.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Travaux pratiques (24h)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Acquis d'apprentissage spécifiques
+
+- Mettre en oeuvre une démarche de recherche qualitative permettant d'extraire les variables importantes d'un système
+- Communiquer les résultats d'une enquête
+
+<aside class="notes"><p>Les travaux pratiques consisteront en la réalisation, par groupes de 4, d&#39;une enquête auprès d&#39;acteurs du système éducatif. Il s&#39;agira d&#39;extraire au mieux, dans les conceptions de ces acteurs, la façon dont ils se représentent les impacts d&#39;une évaluation au niveau du système. Dans l&#39;idéal, vous arriverez à une représentation schématique du système et des relations en son sein selon les personnes interviewées (une certaine littérature parle de &quot;modèles mentaux&quot; du système). Mais pour arriver à cette description des modèles mentaux, il faut au préalable déterminer les variables importantes pour les acteurs en question. Pour ce faire, il est nécessaire de réaliser des interviews et d&#39;extraire, par une analyse qualitative, ces variables importantes.</p>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Séries
+
+- Série 1 : Mardi 16h-18h
+- Série 2 : Mardi 18h-20h
+- Série 3 : Jeudi 10h-12h
+- Série 4 : Vendredi 16h-18h
+
+Inscriptions sur l'UV à partir du 18/09 à 9h
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Evaluer les élèves
+
+<img src="EDUCE404/wooclap1.png" alt="" style="width: 400px; object-fit: fill">
+
+
+Code: **CFLDET**
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Q-Sort
+
+<img src="EDUCE404/items.png" alt="" style="width: 800px; object-fit: fill">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Les deux visages de l'évaluation
+
+<small>
+Source principale: 
+
+Crahay, M., Lopez, L. M., & Marcoux, G. (2019). Chapitre 6. L’évaluation des élèves : Docteur Jekyll and Mister Hyde de l’enseignement. In Crahay, M., _Peut-on lutter contre l’échec scolaire ?_ (pp. 357‑425). De Boeck Supérieur. https://doi.org/10.3917/dbu.craha.2019.01.0357  
+
+</small>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Docteur Jekyll
+- Soutient l'apprentissage
+- Aide à progresser
+- Régule les difficultés
+
+<aside class="notes"><blockquote>
+<p>À l’école, ce qui fait légitimement débat, ce sont les usages pédagogiques et sociaux de l’évaluation, entre une évaluation des élèves qui a pour fonction de soutenir leurs apprentissages et de les aider à progresser quand ils rencontrent une difficulté ...</p>
+<p>Dans la première perspective, l’évaluation contribue à la qualité des apprentissages au point qu’il ne paraît plus possible désormais d’envisager le processus d’apprentissage sans des phases d’évaluation et/ou d’auto-évaluation. C’est sa face Docteur Jekyll.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Mister Hyde
+- Classe et hiérarchise
+- Sélectionne et exclut
+- Reproduit les inégalités
+
+<aside class="notes"><blockquote>
+<p>Versus une évaluation qui sert à classer les élèves et à les hiérarchiser dans un but plus ou moins avoué de sélection et de reproduction sociales</p>
+</blockquote>
+<blockquote>
+<p>Dans cette seconde perspective, l’évaluation contribue à établir des hiérarchies d’excellence entre élèves (Perrenoud, 1984) et à déterminer de manière plus ou moins positive leur destinée scolaire ; c’est sa face Mister Hyde. </p>
+</blockquote>
+<blockquote>
+<p>la confusion des fonctions engendre des dérives qu’il convient de désigner comme l’avait fait Cardinet dès 1985. Ces confusions ont, selon nous, deux sources principales : la tradition méritocratique de l’école et l’influence de la psychométrie sur l’évaluation scolaire.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Trois fonctions distinctes
+
+
+**Formative** → Réguler l'apprentissage
+
+**Sommative** → Certifier les acquis
+
+**Pronostique** → Prédire l'avenir scolaire
+<aside class="notes"><blockquote>
+<p>Le premier type de régulation est classiquement associé à l’évaluation formative dont la fonction est « l’adaptation des activités d’enseignement et d’apprentissage afin de favoriser la progression des apprenants vers les objectifs de formation » (Allal, 2008, p. 312).</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Évaluation formative
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+<!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Caractéristiques
+</div>
+- **Quand**?  Pendant l'apprentissage
+- **Pourquoi ?** Adapter l'enseignement
+- **Comment ?** Diagnostic des difficultés
+- **Référence** Critères d'apprentissage
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Double régulation
+- Régulation de l'enseignement par le maître
+- Autorégulation de l'élève
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Évaluation sommative
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Caractéristiques
+
+- **Quand ?** Fin d'étape/cycle
+- **Pourquoi ?** Bilan des acquis
+- **Comment ?** Certification
+- **Référence** Critères de maîtrise
+<aside class="notes"><blockquote>
+<p>L’évaluation sommative qui sert à « établir un bilan certifiant les compétences et les connaissances acquises par l’apprenant à la fin d’une étape intermédiaire (ex., semestre) ou d’une étape finale (ex., année ou cycle pluriannuel) d’un cycle de formation » (Allal, 2008, p. 312).</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Devient certificative
+Quand elle débouche sur un diplôme ou une attestation officielle
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Évaluation pronostique
+
+<aside class="notes"><blockquote>
+<p>L’évaluation pronostique dont la fonction « est de fournir des informations qui guident les décisions d’admission ou d’orientation de l’apprenant vers une nouvelle étape ou un nouveau cursus de formation » (p. 312).</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template">
+#### Caractéristiques
+</script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+- **Quand ?** Avant orientation/sélection
+- **Pourquoi ?** Prédire la réussite future
+- **Comment ?** Tests d'aptitude
+- **Référence** Capacités prédictives
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Confusions problématiques
+
+#### Six dérives identifiées
+
+<aside class="notes"><blockquote>
+<p>La distinction entre ces trois fonctions évaluatives s’est progressivement imposée parmi les chercheurs5. Certes, il y a encore débat entre eux, afin d’affiner ces concepts de base par rapport notamment à des spécifications terminologiques, à la façon de les penser de manière plus ou moins interreliée dans les pratiques de classe, ou encore de les intégrer dans un dispositif de pilotage en cas d’évaluation externe (Mottier Lopez et Crahay, 2009). On peut toutefois considérer que ces distinctions sont établies sur le plan théorique. Ce n’est vraiment pas le cas dans la pratique ; nous le montrerons à plusieurs reprises dans ce chapitre.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Formative ↔ Pronostique
+- Tests formatifs pour prédire l'avenir
+- Réduction de la remédiation
+
+<aside class="notes"><blockquote>
+<p>L’enseignant ou l’enseignante utilise les réponses des élèves à des tests formatifs pour fonder une appréciation des capacités des élèves et pour prédire leur avenir scolaire.  </p>
+<p>Par crainte de ne pouvoir classer les élèves, les tests formatifs et les procédures de remédiation sont réduits au minimum.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Sommative ↔ Pronostique
+- Examens sur aptitudes vs acquis
+- Questions discriminantes en excès
+<aside class="notes"><blockquote>
+<p>Les examens de sélection à l’entrée d’une école portent sur le programme antérieur et non sur les aptitudes prérequises à cette nouvelle formation. </p>
+<p>Les épreuves sommatives privilégient les questions discriminatives et éventuellement comportent des questions auxquelles les élèves n’ont pas été préparés afin d’obtenir une bonne distribution des notes et de permettre un classement des élèves.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Formative ↔ Sommative
+- Notation des régulations
+- Tests sommatifs = répétition formative
+<aside class="notes"><blockquote>
+<p>Les régulations formatives sont notées et fondent la certification de fin de cursus. </p>
+<p>Les tests sommatifs sont calqués sur la phase formative qui les a précédés ; ils portent sur des items abondamment corrigés en classe et non sur les compétences terminales dont la maîtrise devait être favorisée par les procédures formatives ; ils donnent lieu à de nouvelles remédiations.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Deux paradigmes opposés
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Paradigme d'excellence
+- Évaluation normative
+- Compare les élèves
+- Distribution gaussienne
+- Sélection des "meilleurs"
+
+<aside class="notes"><blockquote>
+<p>l’école a pour tradition de fabriquer des hiérarchies d’excellence. Il est, par conséquent, logique qu’elle ait privilégié une évaluation à référence normative6. La norme dont il est question est une norme psychotechnique</p>
+</blockquote>
+<blockquote>
+<p>la psychométrie nous a habitués à le situer dans une distribution statistique : la performance d’un individu est jugée par référence à celle d’autrui. L’usage s’est propagé et est devenu le bon usage. </p>
+</blockquote>
+<blockquote>
+<p>Se croyant tenus de produire une hiérarchisation des élèves, ces enseignants sont inéluctablement amenés à privilégier les questions discriminatives et à créer pour chaque épreuve une échelle – souvent artificielle – de valeurs qui, idéalement, débouchera sur une distribution gaussienne des notes.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Paradigme d'excellence
+
+<img src="EDUCE404/gauss1.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Paradigme d'excellence
+
+<img src="EDUCE404/gauss2.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Paradigme de maîtrise
+- Évaluation critériée
+- Compare aux objectifs
+- Réussite du maximum
+- Différenciation pédagogique
+<aside class="notes"><blockquote>
+<p>La mission de l’enseignant n’est pas de fabriquer des hiérarchies d’excellence, mais de susciter un maximum d’apprentissages chez un maximum d’élèves.</p>
+</blockquote>
+<blockquote>
+<p>L&#39;évaluation sommative se doit d&#39;être à référence critérielle ou critériée</p>
+<p>évaluation formative et évaluation sommative à référence critériée doivent être articulés.</p>
+</blockquote>
+</div></aside></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Paradigme de maîtrise
+
+>« Lorsque l’école se sera donné les moyens de sa politique et qu’une évaluation au service des élèves aura commencé à fonctionner, le système actuel des notes paraîtra définitivement périmé et disparaîtra de lui-même » (Cardinet, 1988, p. 21)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Les méfaits de l'évaluation normative
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Recherche APER (Grisay, 1984)
+- 1503 élèves, 53 écoles
+- Comparaison test externe vs notes internes
+- Constat : amplification artificielle des différences
+
+Notes:
+- test de français
+- l'évaluation des élèves par les maîtres produit une amplification de l'hétérogénéité des performances
+- L'échec et le redoublement des élèves sont tributaires de la classe qu'ils fréquentent.
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### La loi de Posthumus (1947)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Formulation
+Les enseignants ajustent inconsciemment leurs évaluations pour obtenir une distribution gaussienne des notes
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Conséquences
+- Élève moyen → 90% en classe faible
+- Élève moyen → 50% en classe forte
+- Injustice fondamentale du système
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Diversité des exigences
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Variations considérables
+
+**Entre établissements**
+Pour passer de 3e en 4e primaire :
+- École A : maîtrise niveau 5e requis
+- École B : niveau 2e suffit (Detheux, 1992)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Variations considérables
+
+**Au sein d'une discipline**
+Répartition des points en français (sur 60) :
+- Grammaire : de 14 à 39 points
+- Expression écrite : de 3 à 19 points
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Conceptions des enseignants
+
+<img src="EDUCE404/items.png" alt="" style="width: 800px; object-fit: fill">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Belgique francophone
+
+- Quasi-marché
+- Implique des évaluations normatives (Selon Crahay et al., 2019)
+- Mais pratique des évaluations formatives est encouragée
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Genève
+- Pas de quasi-marché
+- Tradition de recherche sur l'évaluation en collaboration avec les enseignants
+- Formation à l'évaluation considérée comme efficace
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Grandes variations selon les systèmes
+
+**Genève**
+- Distinction claire des 3 fonctions (analyse factorielle)
+- Articulation formative/sommative critériée
+- Taux de redoublement faibles
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Grandes variations selon les systèmes
+
+**Belgique francophone**
+- Confusion des fonctions: Formative <--> Normative (mais pas de sommative critériée)
+- 17% seulement adhèrent au modèle formatif: pratiquer l'évaluation formative et sommative critériée en vue de s'approcher de l'égalité des acquis
+- Taux de redoublement élevés
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Grandes variations selon les systèmes
+
+**Autres systèmes**
+
+- En Turquie et en Bulgarie, les perspectives formative et sommative critériée en matière d'évaluation sont encore largement méconnues. 
+- Culture pédagogique encore fortement marquée par l'idéologie méritocratique
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Incompréhension élève-enseignant
+
+
+<img src="EDUCE404/issaieva&Crahay.png" alt="" style="object-fit: scale-down">
+
+(Issaieva et Crahay, 2010)
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+#### Communication défaillante
+
+<!-- split -->
+
+**Recherche en France  (47 classes)**
+- Élèves ne perçoivent pas les intentions formatives
+- 9 classes sur 47 avec alignement satisfaisant
+- 14 classes en opposition totale
+
+<!-- split -->
+
+**Conséquence**
+Les meilleures intentions formatives restent lettre morte
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Pour la suite
+
+<img src="EDUCE404/schema_general_cours.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 700px; width: 960px; min-height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+### Objets de l'évaluation
+
+- Les enseignants
+- Les établissements
+- Les systèmes éducatifs
+- Les politiques publiques
+- Les dispositifs
+</div></script></section><section  data-markdown><script type="text/template">
+</script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/menu/menu.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+		  RevealMenu,
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+				{id: 'toggle-overview',
+				title: 'Toggle overview (O)',
+				icon: '<i class="fa fa-th"></i>',
+				action: 'Reveal.toggleOverview();'
+				},
+			]
+		},
+		menu: {
+			loadIcons: false
+		}
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":960,"height":700,"margin":0.04,"controls":true,"progress":true,"slideNumber":true,"showNotes":false,"transition":"slide","transitionSpeed":"fast"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>
